@@ -2253,7 +2253,6 @@ function safeGetStorage(key, defaultVal = '') {
     }
     safeRemoveStorage('kliknsc_gemini_key');
     const TENORS = [8, 11, 12, 18, 20, 24, 30, 36];
-    const INSTALLMENT_INCREASE = 0.03;
     const CATEGORIES = [
         { id: 'normal', name: 'NORMAL', badge: 'Reguler', color: 'bg-blue-500', borderColor: 'border-blue-500', lightBg: 'bg-blue-50 dark:bg-blue-950/40' },
         { id: 'extra', name: 'EXTRA', badge: 'Diskon 3%', color: 'bg-amber-500', borderColor: 'border-amber-500', lightBg: 'bg-amber-50 dark:bg-amber-950/40' },
@@ -2712,21 +2711,9 @@ async function submitPasswordRecovery(event) {
         return Math.round((catData[lower][tenorIdx] + ratio * (catData[upper][tenorIdx] - catData[lower][tenorIdx])) / 100) * 100;
     }
     function calculateRate(amount, tenorIdx, categoryKey) {
-        const baseRate = calculateBaseRate(amount, tenorIdx, categoryKey);
-        const adjustedRate = Math.round((baseRate * (1 + INSTALLMENT_INCREASE)) / 100) * 100;
-
-        // KBA Kalkulator 1 SAJA:
-        // EXTRA: total tambahan Rp0 dari tarif dasar.
-        // BOMBASTIS: tambahan Rp0 dari tarif dasar.
-        // Keduanya berlaku untuk semua tenor dan pinjaman Rp3.000.000-Rp35.000.000 (inklusif).
-        const isEligibleKbaAmount = Number(amount) >= 3000000
-            && Number(amount) <= 35000000;
-        const isKbaCalculator1Extra = categoryKey === 'extra' && isEligibleKbaAmount;
-        const isKbaCalculator1Bombastis = categoryKey === 'bombastis' && isEligibleKbaAmount;
-
-        if (isKbaCalculator1Extra) return adjustedRate + 0;
-        if (isKbaCalculator1Bombastis) return adjustedRate +0;
-        return adjustedRate;
+        // Semua kategori mengikuti nominal dasar dari tabel/simulasi angsuran.
+        // Tanpa kenaikan 3% dan tanpa tambahan khusus EXTRA/BOMBASTIS.
+        return calculateBaseRate(amount, tenorIdx, categoryKey);
     }
     function updateDashboardRingkas() {
         const nominalEl = document.getElementById('dashNominal');
