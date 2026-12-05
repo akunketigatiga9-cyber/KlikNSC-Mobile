@@ -180,14 +180,12 @@
                 min-width: 0;
                 margin-top: 0 !important;
             }
-#pelunasanView:not(.hidden),
             #pollingView:not(.hidden),
             #takeoverView:not(.hidden),
             #checklistView:not(.hidden),
             #scriptView:not(.hidden),
             #bonusView:not(.hidden),
-            #tahunView:not(.hidden),
-            #tabelView:not(.hidden) {
+            #tahunView:not(.hidden) {
                 max-width: 1200px;
                 margin-left: auto;
                 margin-right: auto;
@@ -1019,25 +1017,6 @@ body {
 
 @media(max-width:540px){#paSalesDashboardContent .pa-insight-section{gap:12px;margin-top:14px}#paSalesDashboardContent .pa-insight-card{padding:13px;border-radius:16px}#paSalesDashboardContent .pa-status-grid{gap:7px}#paSalesDashboardContent .pa-status-item{padding:10px 8px}#paSalesDashboardContent .pa-status-item strong{font-size:21px}#paSalesDashboardContent .pa-status-item span{font-size:9px}#paSalesDashboardContent .pa-status-item small{font-size:7px}#paSalesDashboardContent .pa-daily-chart{height:158px}}
 </style>
-<style id="ltv-premium-fintech-style">
-/* Scoped LTV NSC visual refresh: Premium Fintech + Automotive Finance */
-#ltvView{color:#e5edf9;gap:1rem}
-#ltvView>div:first-child{position:relative;overflow:hidden;border:1px solid rgba(147,197,253,.24)!important;border-radius:1.65rem!important;padding:1.45rem!important;background:radial-gradient(circle at 92% 8%,rgba(96,165,250,.42),transparent 30%),linear-gradient(135deg,#07152f 0%,#102b62 55%,#1d4ed8 100%)!important;box-shadow:0 18px 45px rgba(2,6,23,.3)!important}
-#ltvView>div:first-child:after{content:' ';position:absolute;right:-42px;bottom:-68px;width:180px;height:180px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02);pointer-events:none}
-#ltvView>div:first-child h2{font-size:1.9rem;letter-spacing:-.04em}
-#ltvView>div:nth-child(2){position:relative;border-radius:1.5rem!important;border-color:#334155!important;background:linear-gradient(145deg,rgba(15,23,42,.98),rgba(15,31,61,.96))!important;padding:1.15rem!important;box-shadow:0 18px 45px rgba(0,0,0,.15)!important}
-#ltvView label{color:#e2e8f0}
-#ltvView input:not([type=checkbox]),#ltvView select{min-height:3.25rem;border-radius:1rem!important;border-color:#334155!important;background-color:#080f20!important;color:#f8fafc!important;padding-left:1rem;padding-right:1rem}
-#ltvView input::placeholder{color:#64748b}
-#ltvView input:focus,#ltvView select:focus{border-color:#3b82f6!important;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
-#ltvView button[onclick="calculateLtvNsc()"]{border-radius:1rem!important;background:linear-gradient(100deg,#2563eb,#3b82f6)!important;border:1px solid rgba(147,197,253,.3);padding:1rem!important;box-shadow:0 12px 28px rgba(37,99,235,.25)!important}
-#ltvView #ltvResult{border-radius:1.5rem!important;border-color:rgba(96,165,250,.45)!important;background:radial-gradient(circle at 100% 0%,rgba(59,130,246,.3),transparent 35%),linear-gradient(135deg,#07152f,#102b62)!important;color:white!important;box-shadow:0 18px 40px rgba(2,6,23,.25)}
-#ltvView #ltvResultLimit{color:inherit!important}
-#ltvView #ltvResultLimit{font-size:clamp(1.8rem,7vw,2.4rem);line-height:1.15;overflow-wrap:anywhere}
-#ltvView #ltvError{padding:.8rem;border:1px solid rgba(244,63,94,.3);border-radius:.8rem;background:rgba(244,63,94,.08)}
-@media(min-width:640px){#ltvView>div:nth-child(2){padding:1.5rem!important}}
-</style>
-
 <style id="pa-owner-executive-polish">
 /* Executive Owner polish: visual-only. No calculation, data, auth, or navigation logic changed. */
 #paOwnerDashboard{gap:clamp(14px,1.5vw,22px)}
@@ -1342,10 +1321,7 @@ body {
             <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             <span>Polling Pengajuan</span>
         </button>
-        <button id="tabPelunasanBtn" onclick="switchTab('pelunasan')" class="py-2 px-3.5 rounded-xl tab-transition flex items-center gap-1.5 bg-rose-600/30 text-rose-300 border border-rose-400/50 hover:bg-rose-600/40 shrink-0 font-extrabold active:scale-95 shadow-sm">
-            <svg class="w-4 h-4 text-rose-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            <span>Pelunasan Dipercepat</span>
-        </button>
+        
         <button id="tabTakeoverBtn" onclick="switchTab('takeover')" class="py-2 px-3.5 rounded-xl tab-transition flex items-center gap-1.5 bg-amber-600/30 text-amber-300 border border-amber-400/50 hover:bg-amber-600/40 shrink-0 font-extrabold active:scale-95 shadow-sm">
             <svg class="w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
             <span>Take Over</span>
@@ -1366,10 +1342,7 @@ body {
             <svg class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span>Cek Tahun</span>
         </button>
-        <button id="tabTableBtn" onclick="switchTab('tabel')" class="py-2 px-3.5 rounded-xl tab-transition flex items-center gap-1.5 bg-slate-700/80 text-slate-200 border border-slate-500/80 hover:bg-slate-700 shrink-0 font-extrabold active:scale-95 shadow-sm">
-            <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>Tabel Brosur</span>
-        </button>
+        
     </div>
     <main id="appMain" class="flex-1 p-3.5 space-y-4 overflow-y-auto">
         <!-- New landing page: dashboard first. Calculator DOM and calculation logic remain intact. -->
@@ -1668,109 +1641,8 @@ body {
                 <div id="tenorGridContainer" class="grid grid-cols-2 gap-2 px-2 pb-2"></div>
             </details>
 </div>
-        <!-- Pelunasan View -->
-        <div id="pelunasanView" class="space-y-4 hidden">
-            <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 shadow-sm border border-rose-200 dark:border-rose-800/60 space-y-3">
-                <div class="flex items-center justify-between">
-                    <h3 class="font-bold text-xs text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-rose-600 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                        Kalkulator Pelunasan Dipercepat
-                    </h3>
-                    <span class="text-xs bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-800/50">Diskon Bunga Maju</span>
-                </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Hitung estimasi hemat biaya saat nasabah melunasi pinjaman lebih cepat sebelum masa tenor berakhir.
-                </p>
-                <div class="space-y-3 text-xs">
-                    <div>
-                        <label class="font-bold text-slate-700 dark:text-slate-300 block mb-1">1. Angsuran per Bulan (Rp):</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">Rp</span>
-                            <input type="text" id="pelunasanAngsuran" value="1.200.000" oninput="calculatePelunasan()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 font-bold text-slate-900 dark:text-white" />
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="font-bold text-slate-700 dark:text-slate-300 block mb-1">2. Total Tenor:</label>
-                            <select id="pelunasanTotalTenor" onchange="calculatePelunasan()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2 font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
-                                <option value="8">8 Bulan</option>
-                                <option value="11">11 Bulan</option>
-                                <option value="12">12 Bulan</option>
-                                <option value="18">18 Bulan</option>
-                                <option value="20">20 Bulan</option>
-                                <option value="24" selected>24 Bulan</option>
-                                <option value="30">30 Bulan</option>
-                                <option value="36">36 Bulan</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="font-bold text-slate-700 dark:text-slate-300 block mb-1">3. Sudah Masuk Ke-:</label>
-                            <div class="flex items-center gap-1">
-                                <input type="number" id="pelunasanSudahMasuk" value="6" min="1" max="36" oninput="calculatePelunasan()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2 font-bold text-slate-900 dark:text-white text-center" />
-                                <span class="text-slate-500 text-xs font-bold">Bulan</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100 dark:border-slate-700/60">
-                        <div>
-                            <label class="font-bold text-slate-600 dark:text-slate-400 block mb-1">Estimasi Diskon Bunga (%):</label>
-                            <div class="relative">
-                                <input type="number" id="pelunasanDiskonPct" value="30" min="0" max="100" oninput="calculatePelunasan()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2 font-bold text-emerald-600 dark:text-emerald-400 pr-6" />
-                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="font-bold text-slate-600 dark:text-slate-400 block mb-1">Biaya Penalti (%):</label>
-                            <div class="relative">
-                                <input type="number" id="pelunasanPenaltiPct" value="2" min="0" max="20" oninput="calculatePelunasan()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2 font-bold text-rose-500 pr-6" />
-                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="font-bold text-slate-600 dark:text-slate-400 block mb-1">Denda / Tunggakan (jika ada):</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">Rp</span>
-                            <input type="text" id="pelunasanDenda" value="0" oninput="calculatePelunasan()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 font-bold text-slate-900 dark:text-white" />
-                        </div>
-                    </div>
-                </div>
-                <!-- Result Box Pelunasan -->
-                <div class="bg-gradient-to-br from-slate-900 via-rose-950 to-slate-950 text-white rounded-2xl p-4 shadow-xl border border-rose-500/30 space-y-3">
-                    <div class="flex justify-between items-center border-b border-slate-800/80 pb-2">
-                        <span class="text-xs text-rose-300 font-bold uppercase tracking-wider">Estimasi Total Bayar Pelunasan:</span>
-                        <span id="pelunasanSisaTenorBadge" class="text-xs bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-full font-bold">Sisa 18 Bulan</span>
-                    </div>
-                    <div id="pelunasanTotalResult" class="text-3xl font-black text-rose-400 tracking-tight">Rp 15.422.400</div>
-                    <div class="bg-emerald-950/50 border border-emerald-500/40 p-2.5 rounded-xl flex items-center justify-between">
-                        <span class="text-xs font-bold text-emerald-300">🎉 TOTAL HEMAT BERSIH NASABAH:</span>
-                        <b id="pelunasanHematText" class="text-sm font-black text-emerald-400">Rp 6.177.600</b>
-                    </div>
-                    <div class="text-xs text-slate-300 space-y-1.5 border-t border-slate-800/80 pt-2.5">
-                        <div class="flex justify-between">
-                            <span class="text-slate-400">Total Tagihan Normal Sisa Tenor:</span>
-                            <b id="pelunasanNormalTagihanText" class="text-white">Rp 21.600.000</b>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-400">Potongan Diskon Bunga Berjalan:</span>
-                            <b id="pelunasanDiskonValText" class="text-emerald-400">- Rp 6.480.000</b>
-                        </div>
-                        <div class="flex justify-between">
-                            <span id="pelunasanPenaltiLabelText" class="text-slate-400">Biaya Penalti Pelunasan:</span>
-                            <b id="pelunasanPenaltiValText" class="text-rose-300">+ Rp 302.400</b>
-                        </div>
-                        <div class="flex justify-between" id="rowPelunasanDenda">
-                            <span class="text-slate-400">Denda / Keterlambatan:</span>
-                            <b id="pelunasanDendaValText" class="text-amber-300">+ Rp 0</b>
-                        </div>
-                    </div>
-                    <button id="sharePelunasanWABtn" onclick="sharePelunasanWA()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                        <span>Kirim Rincian Pelunasan ke WA Nasabah</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+        
+        
         <!-- Polling View -->
         <div id="pollingView" class="space-y-4 hidden">
             <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 space-y-3">
@@ -2227,108 +2099,10 @@ Proses tetap bisa berjalan cair hari ini. Nanti tim kami yang bantu uruskan pemu
                 <p id="yearStatusDesc" class="text-xs text-slate-300">Motor dengan tahun ini diterima di semua program tanpa potongan limit.</p>
             </div>
         </div>
-        <!-- Tabel Brosur View -->
-        <div id="tabelView" class="space-y-3 hidden">
-            <div class="bg-white dark:bg-slate-800/90 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 shadow-sm space-y-2">
-                <label class="text-xs font-bold text-slate-700 dark:text-slate-300 block">Cari Nilai Pencairan Brosur:</label>
-                <div class="relative">
-                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="text" id="searchFilterInput" oninput="renderTable()" placeholder="Cari cth: 21.000.000" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-600" />
-                </div>
-            </div>
-            <div class="bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 shadow-sm overflow-hidden">
-                <div class="p-3 bg-slate-900 text-white font-bold text-xs flex justify-between items-center">
-                    <span id="tableCategoryLabel">Tabel Brosur (NORMAL)</span>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs border-collapse">
-                        <thead>
-                            <tr class="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-700">
-                                <th class="p-2.5">Pencairan</th>
-                                <th class="p-2.5 text-right">12x</th>
-                                <th class="p-2.5 text-right">24x</th>
-                                <th class="p-2.5 text-right">36x</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <!-- LTV NSC: independent feature, existing KlikNSC palette preserved -->
-        <section id="ltvView" class="space-y-4 hidden" aria-label="LTV NSC">
-            <div class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl border border-blue-400/30" style="background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%)">
-                <div class="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full border border-blue-200/20"></div>
-                <div class="pointer-events-none absolute -right-2 -top-4 h-28 w-28 rounded-full border border-blue-200/20"></div>
-                <div class="relative z-10">
-                    <div class="flex items-center gap-2 text-xs font-bold tracking-[.18em] text-blue-200"><span class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-blue-200/20 bg-slate-950/20 text-base">％</span><span>KLIKNSC • TOOLS KBA</span></div>
-                    <h2 class="text-2xl sm:text-3xl font-black mt-3">LTV NSC</h2>
-                    <p class="text-sm text-blue-100 mt-1 max-w-xl">Simulasi batas pembiayaan berdasarkan Harpas dan status kendaraan yang sudah diverifikasi.</p>
-                    <div class="flex flex-wrap gap-2 mt-4"><span class="rounded-full border border-blue-200/20 bg-slate-950/20 px-3 py-1 text-xs font-bold text-blue-100">Harpas terverifikasi</span></div>
-                </div>
-            </div>
-
-            <div class="rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 sm:p-5 space-y-5 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-600/10 text-xl text-blue-600 dark:text-blue-400">Rp</div>
-                    <div><h3 class="font-extrabold text-base">Nilai Harpas</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Masukkan nilai Harpas yang sudah diverifikasi.</p></div>
-                </div>
-                <div>
-                    <label for="ltvHarpas" class="block text-sm font-bold mb-1.5">Harpas terkonfirmasi (Rp)</label>
-                    <input id="ltvHarpas" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 12.000.000" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 px-3.5 py-3.5 text-base font-bold outline-none focus:ring-2 focus:ring-blue-500" oninput="formatLtvHarpas(this)" />
-                    <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 mt-2">Masukkan Harpas yang sudah dikonfirmasi sesuai ketentuan yang berlaku.</p>
-                </div>
-                <div>
-                    <span class="block text-sm font-bold mb-2">Posisi pajak</span>
-                    <div class="flex flex-wrap items-center gap-x-7 gap-y-2" role="radiogroup" aria-label="Posisi pajak">
-                        <label class="flex items-center gap-2 py-1.5 text-sm cursor-pointer select-none">
-                            <input id="ltvTaxAlive" type="radio" name="ltvTaxMode" value="alive" checked onchange="updateLtvTaxMode()" class="h-4 w-4 accent-blue-600" />
-                            <span>Pajak hidup</span>
-                        </label>
-                        <label class="flex items-center gap-2 py-1.5 text-sm cursor-pointer select-none">
-                            <input id="ltvTaxDead" type="radio" name="ltvTaxMode" value="dead" onchange="updateLtvTaxMode()" class="h-4 w-4 accent-blue-600" />
-                            <span>Pajak mati</span>
-                        </label>
-                    </div>
-                    <div id="ltvTaxYearsWrap" class="hidden mt-3">
-                        <label for="ltvTaxPosition" class="block text-sm font-bold mb-1.5">Pajak mati berapa tahun?</label>
-                        <select id="ltvTaxPosition" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 px-3.5 py-3.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-                            <option value="1">1 tahun</option>
-                            <option value="2">2 tahun</option>
-                            <option value="3">3 tahun</option>
-                            <option value="4">4 tahun</option>
-                            <option value="5">5 tahun</option>
-                            <option value="6">6 tahun</option>
-                            <option value="7">7 tahun</option>
-                            <option value="8">8 tahun</option>
-                            <option value="9">9 tahun</option>
-                            <option value="10">10 tahun</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label for="ltvOwnership" class="block text-sm font-bold mb-1.5">Status kepemilikan</label>
-                    <select id="ltvOwnership" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 px-3.5 py-3.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">Pilih status kepemilikan</option>
-                        <option value="first">Tangan pertama</option>
-                        <option value="second">Tangan kedua</option>
-                    </select>
-                </div>
-                <label class="flex items-start gap-3 rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 text-sm text-slate-600 dark:text-slate-300">
-                    <input id="ltvHarpasConfirmed" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-blue-600" />
-                    <span><strong class="block text-slate-800 dark:text-slate-100">Konfirmasi verifikasi</strong><span class="block mt-0.5 text-xs leading-relaxed">Saya sudah memverifikasi nilai Harpas dan status kepemilikan kendaraan.</span></span>
-                </label>
-                <button type="button" onclick="calculateLtvNsc()" class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[.99] text-white font-extrabold py-4 shadow-lg shadow-blue-600/20 transition">Hitung batas pembiayaan <span aria-hidden="true">→</span></button>
-                <p id="ltvError" class="hidden rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-sm font-semibold text-rose-500" role="alert"></p>
-            </div>
-
-            <div id="ltvResult" class="hidden overflow-hidden rounded-3xl border border-blue-300 dark:border-blue-800 bg-blue-600 text-white shadow-sm" aria-live="polite">
-                <div class="p-5 sm:p-6">
-                    <p class="text-xs font-extrabold uppercase tracking-wider text-blue-100">Batas pembiayaan</p>
-                    <p id="ltvResultLimit" class="text-3xl sm:text-4xl font-black mt-3 break-words"></p>
-                </div>
-            </div>
-        </section>
+        
+        
+        
+        
         <!-- Footer Credit -->
         <footer class="text-center py-4 border-t border-slate-200/60 dark:border-slate-800/80 mt-6">
             <p class="text-xs text-slate-400 dark:text-slate-500 font-medium">
@@ -2486,11 +2260,7 @@ function safeGetStorage(key, defaultVal = '') {
         { id: 'special', name: 'SPECIAL', badge: 'Super Hemat', color: 'bg-emerald-500', borderColor: 'border-emerald-500', lightBg: 'bg-emerald-50 dark:bg-emerald-950/40' },
         { id: 'bombastis', name: 'BOMBASTIS', badge: 'Promo Spesial', color: 'bg-purple-500', borderColor: 'border-purple-500', lightBg: 'bg-purple-50 dark:bg-purple-950/40' },
     ];
-    const PRESETS = [
-        3000000, 4000000, 5000000, 6000000, 8000000, 10000000, 12000000, 15000000, 18000000, 20000000,
-        21000000, 22000000, 23000000, 24000000, 25000000, 26000000, 27000000, 28000000, 30000000, 35000000
-    ];
-    const BASE_DATABASE = {
+const BASE_DATABASE = {
         normal: {
             4000000: [814682, 607148, 569250, 437662, 409568, 362733, 323239, 318376],
             5000000: [966349, 727357, 681924, 518880, 485287, 431580, 383873, 353810],
@@ -3013,7 +2783,7 @@ async function submitPasswordRecovery(event) {
         state.category = catId;
         renderCategories();
         updateAllCalculations();
-        renderTable();
+
     }
     function handleInputChange(val) {
         const num = parseInputNumber(val);
@@ -3092,67 +2862,6 @@ async function submitPasswordRecovery(event) {
     function selectTenor(t) {
         state.selectedTenor = t;
         updateAllCalculations();
-    }
-    function calculatePelunasan() {
-        const angsuranRaw = parseInputNumber(document.getElementById('pelunasanAngsuran')?.value || '0');
-        const totalTenor = parseInt(document.getElementById('pelunasanTotalTenor')?.value || '24', 10);
-        let sudahMasuk = parseInt(document.getElementById('pelunasanSudahMasuk')?.value || '1', 10);
-        if (sudahMasuk >= totalTenor) sudahMasuk = totalTenor - 1;
-        if (sudahMasuk < 1) sudahMasuk = 1;
-        const diskonPct = parseFloat(document.getElementById('pelunasanDiskonPct')?.value || '0');
-        const penaltiPct = parseFloat(document.getElementById('pelunasanPenaltiPct')?.value || '0');
-        const dendaRaw = parseInputNumber(document.getElementById('pelunasanDenda')?.value || '0');
-        if (document.getElementById('pelunasanAngsuran')) document.getElementById('pelunasanAngsuran').value = formatNumberInput(angsuranRaw);
-        if (document.getElementById('pelunasanDenda')) document.getElementById('pelunasanDenda').value = formatNumberInput(dendaRaw);
-        const sisaTenor = totalTenor - sudahMasuk;
-        const normalTagihan = sisaTenor * angsuranRaw;
-        const diskonVal = Math.round(normalTagihan * (diskonPct / 100));
-        const sisaSetelahDiskon = normalTagihan - diskonVal;
-        const penaltiVal = Math.round(sisaSetelahDiskon * (penaltiPct / 100));
-        const grandTotalPelunasan = sisaSetelahDiskon + penaltiVal + dendaRaw;
-        const totalHemat = normalTagihan - grandTotalPelunasan;
-        if (document.getElementById('pelunasanSisaTenorBadge')) document.getElementById('pelunasanSisaTenorBadge').innerText = `Sisa ${sisaTenor} Bulan`;
-        if (document.getElementById('pelunasanTotalResult')) document.getElementById('pelunasanTotalResult').innerText = formatRupiah(grandTotalPelunasan);
-        if (document.getElementById('pelunasanHematText')) document.getElementById('pelunasanHematText').innerText = formatRupiah(totalHemat);
-        if (document.getElementById('pelunasanNormalTagihanText')) document.getElementById('pelunasanNormalTagihanText').innerText = formatRupiah(normalTagihan);
-        if (document.getElementById('pelunasanDiskonValText')) document.getElementById('pelunasanDiskonValText').innerText = `- ${formatRupiah(diskonVal)} (${diskonPct}%)`;
-        if (document.getElementById('pelunasanPenaltiLabelText')) document.getElementById('pelunasanPenaltiLabelText').innerText = `Biaya Penalti Pelunasan (${penaltiPct}%):`;
-        if (document.getElementById('pelunasanPenaltiValText')) document.getElementById('pelunasanPenaltiValText').innerText = `+ ${formatRupiah(penaltiVal)}`;
-        if (document.getElementById('pelunasanDendaValText')) document.getElementById('pelunasanDendaValText').innerText = `+ ${formatRupiah(dendaRaw)}`;
-    }
-    function sharePelunasanWA() {
-        const angsuranRaw = parseInputNumber(document.getElementById('pelunasanAngsuran')?.value || '0');
-        const totalTenor = parseInt(document.getElementById('pelunasanTotalTenor')?.value || '24', 10);
-        let sudahMasuk = parseInt(document.getElementById('pelunasanSudahMasuk')?.value || '1', 10);
-        const diskonPct = parseFloat(document.getElementById('pelunasanDiskonPct')?.value || '0');
-        const penaltiPct = parseFloat(document.getElementById('pelunasanPenaltiPct')?.value || '0');
-        const dendaRaw = parseInputNumber(document.getElementById('pelunasanDenda')?.value || '0');
-        if (sudahMasuk >= totalTenor) sudahMasuk = totalTenor - 1;
-        if (sudahMasuk < 1) sudahMasuk = 1;
-        const sisaTenor = totalTenor - sudahMasuk;
-        const normalTagihan = sisaTenor * angsuranRaw;
-        const diskonVal = Math.round(normalTagihan * (diskonPct / 100));
-        const sisaSetelahDiskon = normalTagihan - diskonVal;
-        const penaltiVal = Math.round(sisaSetelahDiskon * (penaltiPct / 100));
-        const grandTotalPelunasan = sisaSetelahDiskon + penaltiVal + dendaRaw;
-        const totalHemat = normalTagihan - grandTotalPelunasan;
-        const text = `*SIMULASI PELUNASAN DIPERCEPAT KLIKNSC*
------------------------------------
-📋 *Rincian Pinjaman:*
-- Angsuran Bulanan: *${formatRupiah(angsuranRaw)} / bln*
-- Tenor Total: *${totalTenor} Bulan*
-- Sudah Terbayar: *Bulan ke-${sudahMasuk}*
-- Sisa Tenor Berjalan: *${sisaTenor} Bulan lagi*
-📊 *Rincian Biaya Pelunasan:*
-- Total Tagihan Sisa (${sisaTenor}x): ${formatRupiah(normalTagihan)}
-- Potongan Diskon Bunga (${diskonPct}%): -${formatRupiah(diskonVal)}
-- Biaya Penalti Pelunasan (${penaltiPct}%): +${formatRupiah(penaltiVal)}
-${dendaRaw > 0 ? `- Denda Keterlambatan: +${formatRupiah(dendaRaw)}\n` : ''}-----------------------------------
-💵 *TOTAL BAYAR PELUNASAN:* *${formatRupiah(grandTotalPelunasan)}*
-🎉 *TOTAL HEMAT NASABAH:* *${formatRupiah(totalHemat)}*
------------------------------------
-_Pelunasan awal lebih hemat jutaan rupiah! Hubungi Sales KBA ${state.salesId} untuk proses resmi._`;
-        window.location.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     }
     function fetchGpsLocation() {
         const btnLabel = document.getElementById('btnGetGpsLabel');
@@ -3538,32 +3247,6 @@ Hubungi KBA ${state.salesId} sekarang untuk respon cepat!`;
             if (title) title.innerText = "Tahun Lama (Perlu Konfirmasi)";
             if (desc) desc.innerText = "Memerlukan persetujuan khusus dari SPV/Manager KBA Serang.";
         }
-    }
-    function renderTable() {
-        const body = document.getElementById('tableBody');
-        const filterInput = document.getElementById('searchFilterInput')?.value.replace(/\D/g, '');
-        if (!body) return;
-        const catObj = CATEGORIES.find(c => c.id === state.category);
-        if (document.getElementById('tableCategoryLabel')) {
-            document.getElementById('tableCategoryLabel').innerText = `Tabel Brosur (${catObj ? catObj.name : 'NORMAL'})`;
-        }
-        let filteredPresets = PRESETS;
-        if (filterInput) {
-            filteredPresets = PRESETS.filter(p => p.toString().includes(filterInput));
-        }
-        body.innerHTML = filteredPresets.map(amt => {
-            const r12 = calculateRate(amt, TENORS.indexOf(12), state.category);
-            const r24 = calculateRate(amt, TENORS.indexOf(24), state.category);
-            const r36 = calculateRate(amt, TENORS.indexOf(36), state.category);
-            return `
-                <tr onclick="handleInputChange('${amt}')" class="hover:bg-blue-50/50 dark:hover:bg-slate-800/80 cursor-pointer transition">
-                    <td class="p-2.5 font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800">${formatRupiah(amt)}</td>
-                    <td class="p-2.5 text-right font-extrabold text-blue-600 dark:text-blue-400 border-b border-slate-100 dark:border-slate-800">${formatRupiah(r12)}</td>
-                    <td class="p-2.5 text-right font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800">${formatRupiah(r24)}</td>
-                    <td class="p-2.5 text-right font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">${formatRupiah(r36)}</td>
-                </tr>
-            `;
-        }).join('');
     }
     async function copyToWhatsApp() {
         const tenorIdx = TENORS.indexOf(state.selectedTenor);
@@ -4598,14 +4281,11 @@ function paUpdateSalesActiveAgentCounts() {
             dashboard: 'dashboardHome',
             kalkulator: 'kalkulatorView',
             polling: 'pollingView',
-            pelunasan: 'pelunasanView',
             takeover: 'takeoverView',
             checklist: 'checklistView',
             script: 'scriptView',
             bonus: 'bonusView',
-            tahun: 'tahunView',
-            tabel: 'tabelView',
-            ltv: 'ltvView'
+            tahun: 'tahunView'
         };
         const selectedId = viewByTab[tabName];
         if (!selectedId) return;
@@ -4629,9 +4309,9 @@ function paUpdateSalesActiveAgentCounts() {
 
         const tabButtonMap = {
             kalkulator: 'tabCalcBtn', polling: 'tabPollingBtn',
-            pelunasan: 'tabPelunasanBtn', takeover: 'tabTakeoverBtn',
+            takeover: 'tabTakeoverBtn',
             checklist: 'tabChecklistBtn', script: 'tabScriptBtn',
-            bonus: 'tabBonusBtn', tahun: 'tabYearBtn', tabel: 'tabTableBtn'
+            bonus: 'tabBonusBtn', tahun: 'tabYearBtn'
         };
         Object.entries(tabButtonMap).forEach(([key, id]) => {
             const button = document.getElementById(id);
@@ -4697,13 +4377,10 @@ function paUpdateSalesActiveAgentCounts() {
                 <button onclick="openFeature('kalkulator')" class="dash-action"><span class="feature-item-icon">▣</span><span class="feature-item-title">Kalkulator KBA</span><span class="feature-item-sub">Simulasi angsuran</span></button>
                 <button onclick="openFeature('polling')" class="dash-action"><span class="feature-item-icon">➤</span><span class="feature-item-title">Polling Pengajuan</span><span class="feature-item-sub">Form &amp; tindak lanjut</span></button>
                 <button onclick="openFeature('bonus')" class="dash-action"><span class="feature-item-icon">✧</span><span class="feature-item-title">Insentif &amp; Target</span><span class="feature-item-sub">Pantau pencapaian</span></button>
-                <button onclick="openFeature('pelunasan')" class="dash-action"><span class="feature-item-icon">↗</span><span class="feature-item-title">Pelunasan dipercepat</span><span class="feature-item-sub">Hitung pelunasan</span></button>
                 <button onclick="openFeature('takeover')" class="dash-action"><span class="feature-item-icon">⇄</span><span class="feature-item-title">Takeover</span><span class="feature-item-sub">Simulasi pengalihan</span></button>
                 <button onclick="openFeature('checklist')" class="dash-action"><span class="feature-item-icon">☷</span><span class="feature-item-title">Checklist berkas</span><span class="feature-item-sub">Periksa kelengkapan</span></button>
                 <button onclick="openFeature('script')" class="dash-action"><span class="feature-item-icon">☏</span><span class="feature-item-title">Script promo</span><span class="feature-item-sub">Bantuan komunikasi</span></button>
                 <button onclick="openFeature('tahun')" class="dash-action"><span class="feature-item-icon">▦</span><span class="feature-item-title">Cek tahun kendaraan</span><span class="feature-item-sub">Cek ketentuan tahun</span></button>
-                <button onclick="openFeature('tabel')" class="dash-action"><span class="feature-item-icon">▤</span><span class="feature-item-title">Tabel brosur</span><span class="feature-item-sub">Cari nominal angsuran</span></button>
-                <button onclick="openFeature('ltv')" class="dash-action"><span class="feature-item-icon">％</span><span class="feature-item-title">CEK HARPAS</span><span class="feature-item-sub">Harpas &amp; batas pembiayaan</span></button>
                 <button id="menuLogoutBtn" onclick="closeFeatureMenu(); promptLogout();" class="dash-action" style="border-color:rgba(251,113,133,.35)!important;background:linear-gradient(145deg,rgba(75,25,42,.62),rgba(29,15,29,.96))!important"><span class="feature-item-icon" style="color:#fda4af;background:rgba(244,63,94,.14);border-color:rgba(251,113,133,.28)">↪</span><span class="feature-item-title">Keluar / Logout</span><span class="feature-item-sub">Keluar dari akun saat ini</span></button>
             </div>
         </section>
