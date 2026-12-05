@@ -2711,10 +2711,19 @@ async function submitPasswordRecovery(event) {
         return Math.round((catData[lower][tenorIdx] + ratio * (catData[upper][tenorIdx] - catData[lower][tenorIdx])) / 100) * 100;
     }
     function calculateRate(amount, tenorIdx, categoryKey) {
-        // Semua kategori mengikuti nominal dasar dari tabel/simulasi angsuran.
-        // Tanpa kenaikan 3% dan tanpa tambahan khusus EXTRA/BOMBASTIS.
-        return calculateBaseRate(amount, tenorIdx, categoryKey);
+    const baseRate = calculateBaseRate(amount, tenorIdx, categoryKey);
+    const category = String(categoryKey || "").toUpperCase();
+
+    if (category === "EXTRA") {
+        return baseRate + 120000;
     }
+
+    if (category === "BOMBASTIS") {
+        return baseRate + 30000;
+    }
+
+    return baseRate;
+}
     function updateDashboardRingkas() {
         const nominalEl = document.getElementById('dashNominal');
         const monthlyEl = document.getElementById('dashMonthly');
