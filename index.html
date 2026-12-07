@@ -2030,6 +2030,17 @@ Proses tetap bisa berjalan cair hari ini. Nanti tim kami yang bantu uruskan pemu
                     <span class="text-xs bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800/50">Matriks Resmi</span>
                 </div>
                 <div class="space-y-3 text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="font-bold text-slate-600 dark:text-slate-400 block mb-1">Tanggal Mulai Bergabung:</label>
+                            <input type="date" id="bonusJoinDateInput" onchange="calculateSalesBonus()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 font-bold text-slate-900 dark:text-white" />
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-600 dark:text-slate-400 block mb-1">Jumlah Kehadiran:</label>
+                            <input type="number" id="bonusAttendanceInput" value="0" min="0" step="1" oninput="calculateSalesBonus()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 font-bold text-slate-900 dark:text-white" />
+                        </div>
+                    </div>
+                    <div id="bonusAgeInfo" class="rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 px-3 py-2 text-xs font-semibold text-blue-700 dark:text-blue-300">Isi tanggal mulai bergabung untuk menentukan usia KBA.</div>
                     <div>
                         <label class="font-bold text-slate-600 dark:text-slate-400 block mb-1">Target Total Omset Pencairan (Rp):</label>
                         <input type="text" id="bonusPencairanInput" value="95.000.000" oninput="calculateSalesBonus()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 font-bold text-slate-900 dark:text-white" />
@@ -2047,6 +2058,10 @@ Proses tetap bisa berjalan cair hari ini. Nanti tim kami yang bantu uruskan pemu
                     </div>
                     <div id="bonusTotalResult" class="text-3xl font-black text-emerald-400 tracking-tight">Rp 3.875.000</div>
                     <div class="text-xs text-slate-300 space-y-1.5 border-t border-slate-800/80 pt-2.5">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Insentif Partnership:</span>
+                            <b id="bonusPartnershipText" class="text-white">—</b>
+                        </div>
                         <div class="flex justify-between">
                             <span class="text-slate-400">Rp Komisi Unit:</span>
                             <b id="bonusBaseFeeText" class="text-white">Rp 1.875.000 <span id="ratePerUnitText" class="text-xs text-emerald-400 font-normal">(Rp 187.500/unit)</span></b>
@@ -2311,26 +2326,32 @@ const BASE_DATABASE = {
     };
     const KBA_MATRIX = {
         1:  { rate: 90000,  saku: 0,       total: 90000,  agen: 0 },
-        2:  { rate: 90000,  saku: 0,       total: 180000, agen: 0 },
-        3:  { rate: 90000,  saku: 1400000, total: 1670000, agen: 2 },
-        4:  { rate: 90000,  saku: 1500000, total: 1860000, agen: 3 },
-        5:  { rate: 112500, saku: 1600000, total: 2162500, agen: 3 },
-        6:  { rate: 112500, saku: 1700000, total: 2375000, agen: 4 },
-        7:  { rate: 112500, saku: 1800000, total: 2587500, agen: 4 },
-        8:  { rate: 127500, saku: 2000000, total: 3020000, agen: 4 },
-        9:  { rate: 150000, saku: 2000000, total: 3350000, agen: 4 },
-        10: { rate: 187500, saku: 2000000, total: 3875000, agen: 5 },
-        11: { rate: 217500, saku: 2000000, total: 4392500, agen: 5 },
-        12: { rate: 240000, saku: 2000000, total: 4880000, agen: 5 },
-        13: { rate: 262500, saku: 2000000, total: 5412500, agen: 5 },
-        14: { rate: 277500, saku: 2000000, total: 5885000, agen: 6 },
-        15: { rate: 292500, saku: 2000000, total: 6387500, agen: 6 },
-        16: { rate: 307500, saku: 2000000, total: 6920000, agen: 6 },
-        17: { rate: 322500, saku: 2000000, total: 7482500, agen: 6 },
-        18: { rate: 330000, saku: 2000000, total: 7940000, agen: 7 },
-        19: { rate: 345000, saku: 2000000, total: 8555000, agen: 7 },
-        20: { rate: 352500, saku: 2000000, total: 9050000, agen: 7 },
-        21: { rate: 360000, saku: 2000000, total: 9560000, agen: 7 }
+        2:  { rate: 90000,  saku: 0,       total: 180000, agen: 1 },
+        3:  { rate: 90000,  saku: 1400000, total: 1670000, agen: 1 },
+        4:  { rate: 90000,  saku: 1500000, total: 1860000, agen: 2 },
+        5:  { rate: 112500, saku: 1600000, total: 2162500, agen: 2 },
+        6:  { rate: 112500, saku: 1700000, total: 2375000, agen: 3 },
+        7:  { rate: 112500, saku: 1800000, total: 2587500, agen: 3 },
+        8:  { rate: 127500, saku: 2000000, total: 3020000, agen: 3 },
+        9:  { rate: 150000, saku: 2000000, total: 3350000, agen: 3 },
+        10: { rate: 187500, saku: 2000000, total: 3875000, agen: 4 },
+        11: { rate: 217500, saku: 2000000, total: 4392500, agen: 4 },
+        12: { rate: 240000, saku: 2000000, total: 4880000, agen: 4 },
+        13: { rate: 262500, saku: 2000000, total: 5412500, agen: 4 },
+        14: { rate: 277500, saku: 2000000, total: 5885000, agen: 5 },
+        15: { rate: 292500, saku: 2000000, total: 6387500, agen: 5 },
+        16: { rate: 307500, saku: 2000000, total: 6920000, agen: 5 },
+        17: { rate: 322500, saku: 2000000, total: 7482500, agen: 5 },
+        18: { rate: 330000, saku: 2000000, total: 7940000, agen: 6 },
+        19: { rate: 345000, saku: 2000000, total: 8555000, agen: 6 },
+        20: { rate: 352500, saku: 2000000, total: 9050000, agen: 6 },
+        21: { rate: 360000, saku: 2000000, total: 9560000, agen: 6 }
+    };
+    const KBA_JUNIOR_MATRIX = {
+        0: { target: 7000000, partnership: 2500000, noSalePartnership: 500000, attendance: 100000, noSaleAttendance: 30000, agen: 0 },
+        1: { target: 10000000, partnership: 2500000, attendance: 100000, agen: 1 },
+        2: { target: 20000000, partnership: 2500000, attendance: 100000, agen: 1 },
+        3: { target: 25000000, partnership: 2500000, attendance: 100000, agen: 1 }
     };
     let state = {
         nominal: 10000000,
@@ -3191,6 +3212,15 @@ Hubungi KBA ${state.salesId} sekarang untuk respon cepat!`;
             updateGoalTracker();
         }
     }
+    function getKbaAgeMonths(joinDateValue) {
+        if (!joinDateValue) return null;
+        const joined = new Date(`${joinDateValue}T00:00:00`);
+        if (Number.isNaN(joined.getTime())) return null;
+        const today = new Date();
+        let months = (today.getFullYear() - joined.getFullYear()) * 12 + (today.getMonth() - joined.getMonth());
+        if (today.getDate() < joined.getDate()) months--;
+        return Math.max(0, months);
+    }
     function calculateSalesBonus() {
         const inputVal = document.getElementById('bonusPencairanInput')?.value || '0';
         const numPencairan = parseInputNumber(inputVal);
@@ -3213,17 +3243,58 @@ Hubungi KBA ${state.salesId} sekarang untuk respon cepat!`;
         renderSalesBonusResults(validUnits);
     }
     function renderSalesBonusResults(units) {
+        const amount = parseInputNumber(document.getElementById('bonusPencairanInput')?.value || '0');
+        const joinDate = document.getElementById('bonusJoinDateInput')?.value || '';
+        const attendance = Math.max(0, parseInt(document.getElementById('bonusAttendanceInput')?.value || '0', 10) || 0);
+        const ageMonths = getKbaAgeMonths(joinDate);
+        const ageInfo = document.getElementById('bonusAgeInfo');
         const cappedUnits = Math.min(21, Math.max(1, units));
         const matrix = KBA_MATRIX[cappedUnits] || KBA_MATRIX[1];
-        const ratePerUnit = matrix.rate;
-        const baseFeeTotal = ratePerUnit * units;
-        const rewardSaku = matrix.saku;
-        const grandTotal = baseFeeTotal + rewardSaku;
+
+        let ratePerUnit = matrix.rate;
+        let baseFeeTotal = ratePerUnit * units;
+        let rewardSaku = matrix.saku;
+        let partnership = 0;
+        let grandTotal = baseFeeTotal + rewardSaku;
+        let targetAgen = matrix.agen;
+        let badgeText = `${units} Unit`;
+
+        if (ageMonths !== null && ageMonths <= 3) {
+            const junior = KBA_JUNIOR_MATRIX[ageMonths];
+            const isAgeZeroBelowTarget = ageMonths === 0 && amount < junior.target;
+            partnership = ageMonths === 0 && isAgeZeroBelowTarget ? junior.noSalePartnership : junior.partnership;
+            rewardSaku = attendance * (isAgeZeroBelowTarget ? junior.noSaleAttendance : junior.attendance);
+            targetAgen = junior.agen;
+
+            // KBA usia 0 bulan yang melampaui Rp7 juta tetap menerima partnership Rp2,5 juta.
+            // Komisi unit baru ditambahkan saat mencapai kelipatan target Rp9,5 juta.
+            if (ageMonths === 0 && amount >= junior.target) {
+                const commissionUnits = Math.min(21, Math.floor(amount / 9500000));
+                ratePerUnit = (KBA_MATRIX[Math.max(1, commissionUnits)] || KBA_MATRIX[1]).rate;
+                baseFeeTotal = commissionUnits > 0 ? ratePerUnit * commissionUnits : 0;
+            } else {
+                ratePerUnit = 0;
+                baseFeeTotal = 0;
+            }
+            grandTotal = partnership + baseFeeTotal + rewardSaku;
+            badgeText = `Usia ${ageMonths} Bulan`;
+            if (ageInfo) ageInfo.textContent = `KBA Junior · Usia ${ageMonths} bulan · Target jual ${formatRupiah(junior.target)} · Target agen aktif ${targetAgen}`;
+        } else {
+            if (ageInfo) {
+                ageInfo.textContent = ageMonths === null
+                    ? 'Isi tanggal mulai bergabung untuk menentukan usia KBA.'
+                    : `KBA Senior · Usia ${ageMonths} bulan · Menggunakan matriks insentif senior`;
+            }
+        }
+
         if (document.getElementById('bonusTotalResult')) document.getElementById('bonusTotalResult').innerText = formatRupiah(grandTotal);
-        if (document.getElementById('bonusUnitBadge')) document.getElementById('bonusUnitBadge').innerText = `${units} Unit`;
-        if (document.getElementById('bonusBaseFeeText')) document.getElementById('bonusBaseFeeText').innerHTML = `${formatRupiah(baseFeeTotal)} <span class="text-xs text-emerald-400 font-normal">(${formatRupiah(ratePerUnit)}/unit)</span>`;
+        if (document.getElementById('bonusUnitBadge')) document.getElementById('bonusUnitBadge').innerText = badgeText;
+        if (document.getElementById('bonusBaseFeeText')) {
+            document.getElementById('bonusBaseFeeText').innerHTML = `${formatRupiah(baseFeeTotal)} <span class="text-xs text-emerald-400 font-normal">(${formatRupiah(ratePerUnit)}/unit)</span>`;
+        }
+        if (document.getElementById('bonusPartnershipText')) document.getElementById('bonusPartnershipText').innerText = partnership > 0 ? formatRupiah(partnership) : '—';
         if (document.getElementById('bonusRewardText')) document.getElementById('bonusRewardText').innerText = formatRupiah(rewardSaku);
-        if (document.getElementById('bonusAgenText')) document.getElementById('bonusAgenText').innerText = `${matrix.agen} Agen Aktif`;
+        if (document.getElementById('bonusAgenText')) document.getElementById('bonusAgenText').innerText = `${targetAgen} Agen Aktif`;
     }
     function checkVehicleYear() {
         const year = parseInt(document.getElementById('vehicleYearSelect')?.value || '2023', 10);
